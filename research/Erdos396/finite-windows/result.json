@@ -1,0 +1,42 @@
+{
+  "k": 12,
+  "max_n": 9223372036854775807,
+  "factorial_13": 6227020800,
+  "checked_t_count_per_method": 1481185358,
+  "ranges_exclusive": [
+    [
+      1,
+      250000000
+    ],
+    [
+      250000000,
+      850000000
+    ],
+    [
+      850000000,
+      1481185359
+    ]
+  ],
+  "methods": [
+    {
+      "method": "segmented quotient sieve with Kummer carries",
+      "results": [
+        "No witness for k=12 in [1,250000000)",
+        "No witness for k=12 in [250000000,850000000)",
+        "No witness for k=12 in [850000000,1481185359)"
+      ]
+    },
+    {
+      "method": "whole-term reversed sieve with Legendre valuations",
+      "results": [
+        "No witness for k=12 in [1,250000000)",
+        "No witness for k=12 in [250000000,850000000)",
+        "No witness for k=12 in [850000000,1481185359)"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "final-sieve.cpp": "6de1991ca29f9134cad3f709a90e9184fdfb218dded51f46e98e5b3b60bdd70a",
+    "verify-range.cpp": "1d52fd4cd94f0cdf62754f7184d4b002a1accc5d7258e04b4473c4445fc93e49"
+  }
+}
