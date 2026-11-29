@@ -58,29 +58,29 @@ end PrefixWitness
 
 namespace PrefixWitness
 
-private def primeSet9 : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 37, 89, 107, 151, 191, 199, 223, 607, 991, 1559, 2381, 2657, 3061, 3271, 4157, 11833, 22727, 34631, 73561, 76157, 78577, 253823, 425563, 617857, 1483987, 2699429, 2861743, 5592049, 11062151, 21542803, 23111287, 59985139, 77799929}
-private def exponent9 (p : ℕ) : ℕ := if p = 2 then 8 else if p = 3 then 4 else if p = 5 then 4 else if p = 7 then 1 else 0
+private def primeSet10 : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 31, 37, 41, 47, 67, 71, 97, 103, 233, 347, 409, 569, 809, 947, 1303, 1567, 1907, 2351, 3727, 3761, 11197, 15377, 21031, 26801, 30319, 34337, 113227, 188579, 193147, 205319, 313969, 331841, 922303, 1203793, 4712243, 9252427, 21641509, 33292867, 113574661, 113979377, 215172109, 310892507, 406185541}
+private def exponent10 (p : ℕ) : ℕ := if p = 2 then 8 else if p = 3 then 5 else if p = 5 then 2 else if p = 7 then 1 else if p = 11 then 1 else 0
 
 set_option maxHeartbeats 6000000 in
 set_option maxRecDepth 6000 in
-theorem witness9 : Conditions 10 10506321574559999 := by
-  apply certify (by decide) primeSet9 exponent9
-  · norm_num [primeSet9]
+theorem witness10 : Conditions 11 1609246662066489599 := by
+  apply certify (by decide) primeSet10 exponent10
+  · norm_num [primeSet10]
   · intro p hp hm
-    interval_cases p <;> norm_num [exponent9, Nat.dvd_iff_mod_eq_zero] at *
+    interval_cases p <;> norm_num [exponent10, Nat.dvd_iff_mod_eq_zero] at *
   · decide +kernel
 
-theorem exactCase9 : ∃ n : ℕ, 9 + 1 ≤ n ∧
-    (∃ L : ℕ → ℕ, ∀ p : ℕ, p.Prime → p ≤ 9 + 1 →
-      p ^ L p ∣ n + 1 ∧ (Nat.factorial (9 + 1)).factorization p +
-        (Nat.choose n (9 + 1)).factorization p ≤ L p) ∧
-    (∀ p : ℕ, p.Prime → 9 + 1 < p → ∀ i : ℕ, i ≤ 9 →
+theorem exactCase10 : ∃ n : ℕ, 10 + 1 ≤ n ∧
+    (∃ L : ℕ → ℕ, ∀ p : ℕ, p.Prime → p ≤ 10 + 1 →
+      p ^ L p ∣ n + 1 ∧ (Nat.factorial (10 + 1)).factorization p +
+        (Nat.choose n (10 + 1)).factorization p ≤ L p) ∧
+    (∀ p : ℕ, p.Prime → 10 + 1 < p → ∀ i : ℕ, i ≤ 10 →
       (n - i).factorization p ≤
         ((Icc 1 (Nat.log p (2 * n))).filter (fun j => p ^ j ≤ 2 * (n % p ^ j))).card) := by
-  obtain ⟨hn, hs, hl⟩ := witness9
-  exact ⟨10506321574559999, hn, hs, fun p hp hpm i hi => hl p hp hpm i (by omega)⟩
+  obtain ⟨hn, hs, hl⟩ := witness10
+  exact ⟨1609246662066489599, hn, hs, fun p hp hpm i hi => hl p hp hpm i (by omega)⟩
 
-#print axioms exactCase9
+#print axioms exactCase10
 end PrefixWitness
 namespace PrefixWitness
 
@@ -143,7 +143,7 @@ theorem necessaryProgression {m n : ℕ} (h : Conditions m n) : m.factorial ∣ 
 end PrefixWitness
 
 namespace PrefixWitness
-theorem throughNine (k : ℕ) (hk : k ≤ 9) : Conditions (k+1) 10506321574559999 :=
-  smaller (by omega : k + 1 ≤ 10) witness9
-#print axioms throughNine
+theorem throughTen (k : ℕ) (hk : k ≤ 10) : Conditions (k+1) 1609246662066489599 :=
+  smaller (by omega : k + 1 ≤ 11) witness10
+#print axioms throughTen
 end PrefixWitness

@@ -2,7 +2,7 @@
 
 The step asks for a window of length `m = k+1` ending at `n`. At a prime at most `m`, the power of that prime in the product of the window terms must divide `n+1`. For every larger prime, each window term needs at least as many Kummer carries as its prime exponent. These are the conditions of `Erdos396.erdos_396.R1.H2.R2.H2.R2.H2`.
 
-[FiniteWitnesses.lean](../FiniteWitnesses.lean) proves that an endpoint must satisfy `m! ∣ n+1`, and that a witness for a longer window works for every shorter window at that endpoint. It also certifies `n = 10506321574559999` for every `k ≤ 9`. Its axiom report contains `propext`, `Classical.choice` and `Quot.sound`.
+[FiniteWitnesses.lean](../FiniteWitnesses.lean) proves that an endpoint must satisfy `m! ∣ n+1`, and that a witness for a longer window works for every shorter window at that endpoint. It also certifies `n = 1609246662066489599` for every `k ≤ 10`. Its axiom report contains `propext`, `Classical.choice` and `Quot.sound`.
 
 For `k = 12`, the progression is `n = 13! t - 1`. The range `13 ≤ n ≤ 2^63-1` contains exactly **1,481,185,358** possible positive multipliers. Two exhaustive C++ searches rejected every one. This is a computational lower bound for the strengthened step. The monotonicity theorem extends the same lower bound to larger window lengths.
 
