@@ -6,8 +6,10 @@ The step asks for a window of length `m = k+1` ending at `n`. At a prime at most
 
 For `k = 12`, the progression is `n = 13! t - 1`. The range `13 ≤ n ≤ 2^63-1` contains exactly **1,481,185,358** possible positive multipliers. Two exhaustive C++ searches rejected every one. This is a computational lower bound for the strengthened step. The monotonicity theorem extends the same lower bound to larger window lengths.
 
+For `k = 11`, both searches also exhausted all **19,255,409,662** multipliers in the signed 64-bit range. Neither found a witness. Together with the kernel-checked example at `k = 10`, this makes **10 the largest attainable k**, a window of eleven terms, under this endpoint bound. [Independent intervals for k = 11](result-k11.json)
+
 ## Replay
 
-Run `python3 replay.py` in this directory with a C++17-capable `clang++` on the path. It builds both programs in a temporary directory, tests each against witnesses for five window lengths, and reruns every interval. The script prints the log directory and writes a machine-readable result. The full run uses several gigabytes of memory for the prime tables.
+Run `python3 replay.py --k 11` or `python3 replay.py --k 12` in this directory with a C++17-capable `clang++` on the path. It builds both programs in a temporary directory, tests each against witnesses for five window lengths, and reruns the intervals for the requested k. Use `--controls-only` for a quick setup check. The script prints the log directory and writes a machine-readable result. The full run uses several gigabytes of memory for the prime tables.
 
 The first program factors the quotients `(m!/j)t-1` in forward window order. It computes central-binomial valuations by counting digit carries and screens small primes with the forbidden-residue test. The second program factors the whole window terms in reverse order, finds modular inverses by the Euclidean algorithm, obtains binomial valuations by Legendre's factorial formula, and checks the small-prime budget directly. Both classify every progression index. [Recorded intervals and source hashes](result.json)
