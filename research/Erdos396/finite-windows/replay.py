@@ -10,20 +10,30 @@ here=Path(__file__).resolve().parent
 logs=Path(tempfile.mkdtemp(prefix="oma396-signed64-"))
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--k",type=int,choices=(11,12),default=12)
+parser.add_argument("--unsigned",action="store_true",help="Check all unsigned 64-bit endpoints at k=11.")
 parser.add_argument("--controls-only",action="store_true",help="Compile and run known positive witnesses without running the exhaustive scan.")
 args=parser.parse_args()
 k_target=args.k
+unsigned=args.unsigned
+if unsigned and k_target!=11: parser.error("--unsigned requires --k 11")
 args_only=args.controls_only
 end=(2**63)//math.factorial(k_target+1)+1
 ranges12=[(1,250000000),(250000000,850000000),(850000000,end)]
 ranges11_primary=[(1,160000000),(160000000,600000000),(600000000,1600000000),(1600000000,3500000000),(3500000000,8500000000),(8500000000,end)]
 ranges11_secondary=[(1,1000000000),(1000000000,5000000000),(5000000000,10000000000),(10000000000,end)]
-report={"k":k_target,"maximum_n":2**63-1,"last_multiplier":end-1,"methods":{}}
+if unsigned:
+    unsigned_end=(2**64)//math.factorial(12)+1
+    ranges11_primary.append((end,unsigned_end))
+    ranges11_secondary.extend([(end,25000000000),(25000000000,32000000000),(32000000000,unsigned_end)])
+    end=unsigned_end
+report={"k":k_target,"maximum_n":(2**64-1 if unsigned else 2**63-1),"last_multiplier":end-1,"methods":{}}
 print(f"Logs: {logs}",flush=True)
 for name in ("final-sieve","verify-range"):
     exe=logs/name
     source=here/f"{name}.cpp"
-    if k_target==11 and name=="verify-range":
+    if unsigned:
+        source=here/("unsigned-sieve.cpp" if name=="final-sieve" else "verify-unsigned-range.cpp")
+    elif k_target==11 and name=="verify-range":
         source=logs/"verify-range-wide.cpp"
         text=(here/"verify-range.cpp").read_text()
         assert "constexpr unsigned chunk=8388608;" in text

@@ -1,0 +1,99 @@
+{
+  "k": 11,
+  "m": 12,
+  "factorial_12": 479001600,
+  "maximum_n": 18446744073709551615,
+  "checked_t_count_per_method": 38510819324,
+  "methods": [
+    {
+      "method": "quotient progression with Kummer carries",
+      "ranges_exclusive": [
+        [
+          1,
+          160000000
+        ],
+        [
+          160000000,
+          600000000
+        ],
+        [
+          600000000,
+          1600000000
+        ],
+        [
+          1600000000,
+          3500000000
+        ],
+        [
+          3500000000,
+          8500000000
+        ],
+        [
+          8500000000,
+          19255409663
+        ],
+        [
+          19255409663,
+          38510819325
+        ]
+      ],
+      "results": [
+        "No witness for k=11 in [1,160000000)",
+        "No witness for k=11 in [160000000,600000000)",
+        "No witness for k=11 in [600000000,1600000000)",
+        "No witness for k=11 in [1600000000,3500000000)",
+        "No witness for k=11 in [3500000000,8500000000)",
+        "No witness for k=11 in [8500000000,19255409663)",
+        "No witness for k=11 in [19255409663,38510819325)"
+      ]
+    },
+    {
+      "method": "whole terms with Legendre valuations",
+      "ranges_exclusive": [
+        [
+          1,
+          1000000000
+        ],
+        [
+          1000000000,
+          5000000000
+        ],
+        [
+          5000000000,
+          10000000000
+        ],
+        [
+          10000000000,
+          19255409663
+        ],
+        [
+          19255409663,
+          25000000000
+        ],
+        [
+          25000000000,
+          32000000000
+        ],
+        [
+          32000000000,
+          38510819325
+        ]
+      ],
+      "results": [
+        "No witness for k=11 in [1,1000000000)",
+        "No witness for k=11 in [1000000000,5000000000)",
+        "No witness for k=11 in [5000000000,10000000000)",
+        "No witness for k=11 in [10000000000,19255409663)",
+        "No witness for k=11 in [19255409663,25000000000)",
+        "No witness for k=11 in [25000000000,32000000000)",
+        "No witness for k=11 in [32000000000,38510819325)"
+      ]
+    }
+  ],
+  "witness_for_k10": 1609246662066489599,
+  "largest_k_with_an_unsigned64_witness": 10,
+  "upper_range_source_sha256": {
+    "unsigned-sieve.cpp": "5bd4155c6131be1e0326526711c58a2c6c94c42ec43b1813d6588438a03be7eb",
+    "verify-unsigned-range.cpp": "1299a1e5cb92d187e56fab4b54aa3fa35674fa566554d69f75725d189cceb57f"
+  }
+}
